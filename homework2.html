@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Under Construction</title>
+    <style>
+      :root {
+        --bg1: #0b3d3c; /* deep teal */
+        --bg2: #3b6e6a; /* medium teal */
+        --bg3: #a6c1b9; /* pale green */
+        --white: #ffffff;
+        --muted: rgba(255, 255, 255, 0.75);
+        --track: rgba(255, 255, 255, 0.35);
+        --fill: rgba(173, 216, 230, 0.9);
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        --radius: 18px;
+      }
+
+      /* Reset */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
+          Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--white);
+        /* Background resembling the screenshot */
+        background: radial-gradient(
+            1000px 600px at 75% 0%,
+            rgba(255, 255, 255, 0.05),
+            transparent 60%
+          ),
+          radial-gradient(
+            800px 500px at 15% 10%,
+            rgba(255, 255, 255, 0.06),
+            transparent 65%
+          ),
+          radial-gradient(
+            1200px 700px at 50% 100%,
+            rgba(0, 0, 0, 0.25),
+            transparent 70%
+          ),
+          linear-gradient(160deg, var(--bg1), var(--bg2) 45%, var(--bg3));
+        background-attachment: fixed;
+        overflow: hidden;
+      }
+
+      /* Top nav */
+      .top-nav {
+        position: fixed;
+        top: 10px;
+        right: 16px;
+        font-size: 12px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .top-nav a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .top-nav a:hover {
+        color: var(--white);
+      }
+
+      /* Center content */
+      .wrap {
+        min-height: 100%;
+        display: grid;
+        place-items: center;
+        padding: 6vh 20px 3vh;
+      }
+      .card {
+        text-align: center;
+        max-width: 980px;
+        width: 100%;
+      }
+
+      .title {
+        font-size: clamp(36px, 6vw, 88px);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        line-height: 1.1;
+        margin: 0 0 24px;
+        text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+      }
+      .subtitle {
+        font-size: 13px;
+        letter-spacing: 0.45em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 10px;
+      }
+
+      /* Progress */
+      .progress {
+        margin: 14px auto 26px;
+        max-width: 660px;
+      }
+      .bar {
+        position: relative;
+        height: 14px;
+        background: var(--track);
+        border-radius: 999px;
+        overflow: hidden;
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+      }
+      .bar > .fill {
+        width: 72%; /* adjust to taste */
+        height: 100%;
+        background: linear-gradient(90deg, rgba(200, 233, 248, 1), var(--fill));
+      }
+      .scale {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+
+      /* Button */
+      .btn {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 10px 22px;
+        border-radius: var(--radius);
+        background: rgba(173, 216, 230, 0.85);
+        color: #08323a;
+        text-decoration: none;
+        font-weight: 600;
+        box-shadow: var(--shadow);
+        transition: transform 0.12s ease, filter 0.2s ease;
+        backdrop-filter: blur(2px);
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.05);
+      }
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      /* Socials */
+      .socials {
+        display: flex;
+        gap: 18px;
+        justify-content: center;
+        align-items: center;
+        margin: 28px 0 18px;
+      }
+      .icon {
+        width: 48px;
+        height: 48px;
+        display: inline-grid;
+        place-items: center;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25),
+          inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        transition: transform 0.15s ease, background 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .icon:hover {
+        transform: translateY(-2px);
+        background: rgba(255, 255, 255, 0.25);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      }
+      .icon svg {
+        width: 22px;
+        height: 22px;
+        fill: #ffffff;
+      }
+
+      /* Footer */
+      footer {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 6px;
+        text-align: center;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .rule {
+        position: fixed;
+        left: 6%;
+        right: 6%;
+        bottom: 34px;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      /* Small tweak for very short viewports */
+      @media (max-height: 540px) {
+        .wrap {
+          padding-top: 10vh;
+        }
+        footer {
+          position: static;
+          margin-top: 24px;
+        }
+        .rule {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="top-nav"><a href="#">HOME</a></nav>
+
+    <main class="wrap">
+      <section class="card">
+        <h1 class="title">UNDER<br />CONSTRUCTION</h1>
+
+        <div class="subtitle">SITE NEARLY READY</div>
+
+        <div class="progress" aria-label="Progress">
+          <div
+            class="bar"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="72"
+          >
+            <div class="fill"></div>
+          </div>
+          <div class="scale"><span>0%</span><span>100%</span></div>
+        </div>
+
+        <a class="btn" href="#notify">Notify Me!</a>
+
+        <div class="socials" aria-label="Social links">
+          <!-- Facebook -->
+          <a class="icon" href="#" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 5.02 3.66 9.19 8.44 9.93v-7.02H8.1v-2.91h2.34V9.41c0-2.3 1.37-3.57 3.46-3.57.99 0 2.02.18 2.02.18v2.22h-1.14c-1.12 0-1.47.7-1.47 1.42v1.7h2.5l-.4 2.91h-2.1V22c4.78-.74 8.44-4.91 8.44-9.93z"
+              />
+            </svg>
+          </a>
+          <!-- Twitter/X (bird for simplicity) -->
+          <a class="icon" href="#" aria-label="Twitter" title="Twitter">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M22 5.8c-.8.35-1.7.58-2.6.69a4.54 4.54 0 0 0 2-2.5c-.88.52-1.86.9-2.9 1.11a4.52 4.52 0 0 0-7.7 4.12A12.84 12.84 0 0 1 3.2 4.9a4.52 4.52 0 0 0 1.4 6.03c-.7-.02-1.36-.21-1.93-.53v.05a4.52 4.52 0 0 0 3.63 4.43c-.33.09-.68.14-1.03.14-.25 0-.5-.02-.74-.07a4.52 4.52 0 0 0 4.22 3.14A9.06 9.06 0 0 1 2 20.29 12.8 12.8 0 0 0 8.94 22c8.32 0 12.88-6.89 12.88-12.86 0-.2 0-.39-.01-.58.88-.63 1.64-1.42 2.19-2.3z"
+              />
+            </svg>
+          </a>
+          <!-- LinkedIn -->
+          <a class="icon" href="#" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V23h-4V8zM8 8h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V23h-4v-5.9c0-1.4-.02-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V23H8V8z"
+              />
+            </svg>
+          </a>
+          <!-- Email -->
+          <a class="icon" href="#" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 3.2V18h20V7.2L12 13 2 7.2zm1.2-2.4L12 10.6 20.8 4.8H3.2z"
+              />
+            </svg>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <div class="rule" aria-hidden="true"></div>
+    <footer>©2023 by Under Construction.</footer>
+  </body>
+</html>
